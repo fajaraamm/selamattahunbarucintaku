@@ -24,8 +24,16 @@ button{font:600 16px 'Plus Jakarta Sans',sans-serif;border:0;border-radius:99px;
 main{max-height:96vh;overflow:auto;padding-top:26px!important}
 .emoji{font-size:40px!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+html{background:#080716}
+body{height:100vh;height:100dvh}
+main{max-height:calc(100vh - 24px)!important;max-height:calc(100dvh - 24px)!important;padding-bottom:24px}
+.foto{width:min(62%,200px,22dvh)}
+h1{font-size:clamp(26px,7vw,36px)}
+p{font-size:14px;margin-bottom:16px}
+.emoji{margin:0}
 </style></head><body>
 <canvas id="c"></canvas>
+<audio id="m" src="musik.mp3" loop preload="auto"></audio>
 <main id="k">
 <!-- foto diatur di daftar FOTO pada bagian script -->
 <div class="foto"><img alt="Foto kita" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23ffb6cf'/%3E%3Ccircle cx='200' cy='190' r='85' fill='%23fff'/%3E%3Cellipse cx='200' cy='450' rx='150' ry='140' fill='%23fff'/%3E%3C/svg%3E"></div>
@@ -74,4 +82,5 @@ $('b').onclick=()=>{
   if(!jalan){jalan=true;setInterval(acak,1300);}
 };
 onpointerdown=e=>ledak(e.clientX,e.clientY);
+$('b').addEventListener('click',()=>{ $('m').volume=0.6; $('m').play(); });
 </script></body></html>
