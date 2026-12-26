@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id"><head><base target="_top"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selamat Tahun Baru 2027, Sayang</title>
+<meta name="claude:search" content="Kartu ucapan tahun baru 2027 animasi untuk pacar. Ketuk tombol untuk melihat pesan bergantian dengan kembang api dan hati, tampilan gelap bergaya kaca.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;1,500&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 110%,#5b1f6b,#1a1040 45%,#080716);color:#fff6f0;font:16px/1.6 'Plus Jakarta Sans',sans-serif;display:grid;place-items:center;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;box-sizing:border-box;width:min(88%,400px);padding:38px 26px;text-align:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:32px;backdrop-filter:blur(14px)}
+h1{font:700 clamp(30px,9vw,44px)/1.15 Fraunces,serif;margin:8px 0 14px;background:linear-gradient(90deg,#ffd36e,#ff7eb3,#b9a2ff,#ffd36e);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kilau 6s linear infinite}
+.emoji{font-size:58px;animation:denyut 1.4s ease-in-out infinite}
+p{min-height:3.2em;margin:0 0 22px}
+button{font:600 16px 'Plus Jakarta Sans',sans-serif;border:0;border-radius:99px;padding:13px 28px;background:#ff5d8f;color:#fff;cursor:pointer;box-shadow:0 8px 28px #ff5d8f66}
+.masuk{animation:masuk .7s ease}
+@keyframes kilau{to{background-position:300%}}
+@keyframes denyut{50%{transform:scale(1.15)}}
+@keyframes masuk{from{opacity:0;transform:translateY(18px)}}
+.foto{width:min(62%,200px);aspect-ratio:4/5;margin:0 auto 6px;padding:8px 8px 26px;background:#fff;border-radius:10px;transform:rotate(-3deg);box-shadow:0 14px 34px #0007}
+.foto img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+main{max-height:96vh;overflow:auto;padding-top:26px!important}
+.emoji{font-size:40px!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<canvas id="c"></canvas>
+<main id="k">
+<!-- foto diatur di daftar FOTO pada bagian script -->
+<div class="foto"><img alt="Foto kita" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23ffb6cf'/%3E%3Ccircle cx='200' cy='190' r='85' fill='%23fff'/%3E%3Cellipse cx='200' cy='450' rx='150' ry='140' fill='%23fff'/%3E%3C/svg%3E"></div>
+<div class="emoji" id="e">💌</div><h1 id="j">Ada surat buat kamu</h1><p id="t">Buka pelan-pelan ya.</p><button id="b">Buka surat</button></main>
+<script>
+// ===== GANTI FOTO DI SINI =====
+// Ganti contoh('...') dengan link foto, misalnya:
+// 'https://drive.google.com/thumbnail?id=ID_FOTO&sz=w800',
+const contoh=(warna,teks)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="${warna}"/><text x="200" y="265" font-size="40" text-anchor="middle" fill="#333">${teks}</text></svg>`);
+const FOTO=[
+  contoh('#ffd6e7','Foto sampul'),    // layar pembuka
+  contoh('#ffe5a8','Foto ucapan 1'),  // Selamat tahun baru
+  contoh('#cdefd8','Foto ucapan 2'),  // Makasih ya
+  contoh('#cfe3ff','Foto ucapan 3'),  // Harapanku
+  contoh('#e6d6ff','Foto ucapan 4')   // Aku sayang kamu
+];
+const NAMA='Sayang'; // ganti dengan nama atau panggilan pacar
+const slide=[
+ ['🎆','Selamat tahun baru, '+NAMA,'2027 datang, dan aku masih pengen ngerayainnya sama kamu.'],
+ ['🫶','Makasih ya','Udah sabar, udah nemenin, dan udah jadi tempat pulang yang nyaman.'],
+ ['🌱','Harapanku','Semoga kamu sehat, mimpimu makin dekat, dan kita makin kompak.'],
+ ['💖','Aku sayang kamu','Tahun baru, orang favoritku tetap sama: kamu.']
+];
+const $=id=>document.getElementById(id), c=$('c'), x=c.getContext('2d');
+let n=-1, titik=[], jalan=false;
+document.querySelector('.foto img').src=FOTO[0];
+const ukur=()=>{c.width=innerWidth;c.height=innerHeight};ukur();onresize=ukur;
+function ledak(px,py){
+  const warna=['#ffd36e','#ff7eb3','#b9a2ff','#7ee8fa'][Math.random()*4|0];
+  for(let i=0;i<60;i++){const a=i/60*6.283,v=1+Math.random()*3.5;titik.push({x:px,y:py,dx:Math.cos(a)*v,dy:Math.sin(a)*v,u:1,w:warna});}
+}
+(function gambar(){
+  x.clearRect(0,0,c.width,c.height);
+  titik=titik.filter(p=>(p.u-=.012)>0);
+  for(const p of titik){p.x+=p.dx;p.y+=p.dy;p.dy+=.035;p.dx*=.98;x.globalAlpha=p.u;x.fillStyle=p.w;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill();}
+  requestAnimationFrame(gambar);
+})();
+const acak=()=>ledak(c.width*(.1+Math.random()*.8),c.height*(.08+Math.random()*.4));
+$('b').onclick=()=>{
+  n=(n+1)%slide.length;
+  document.querySelector('.foto img').src=FOTO[n+1];
+  [$('e').textContent,$('j').textContent,$('t').textContent]=slide[n];
+  $('b').textContent=n===slide.length-1?'Putar lagi':'Lanjut';
+  const k=$('k');k.classList.remove('masuk');void k.offsetWidth;k.classList.add('masuk');
+  acak();setTimeout(acak,300);
+  if(!jalan){jalan=true;setInterval(acak,1300);}
+};
+onpointerdown=e=>ledak(e.clientX,e.clientY);
+</script></body></html>
